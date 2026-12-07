@@ -287,7 +287,7 @@ export function StaffBar({ active, onLogout, userName }: { active: string; onLog
         <button type="button" className="icon-btn" aria-label="Log out" title="Log out" onClick={onLogout}><Icon name="logout" /></button>
       </header>
       <div className="desktop-topbar" aria-hidden="true">
-        <h1>{active}</h1>
+        <p className="desktop-topbar-title">{active}</p>
       </div>
     </>
   );

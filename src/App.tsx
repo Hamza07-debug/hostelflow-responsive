@@ -45,8 +45,8 @@ export default function App() {
   else if (route === '/requests/new') screen = <SubmitComplaint />;
   else if (route.startsWith('/requests/')) screen = <Tracker id={decodeURIComponent(route.slice('/requests/'.length))} />;
   else if (route === '/staff') screen = <StaffHome user={user} onLogout={() => setAskLogout(true)} />;
-  else if (route === '/staff/pending') screen = <PendingActions onLogout={() => setAskLogout(true)} />;
-  else if (route.startsWith('/staff/complaint/')) screen = <ComplaintManagement id={decodeURIComponent(route.slice('/staff/complaint/'.length))} onLogout={() => setAskLogout(true)} />;
+  else if (route === '/staff/pending') screen = <PendingActions user={user} onLogout={() => setAskLogout(true)} />;
+  else if (route.startsWith('/staff/complaint/')) screen = <ComplaintManagement id={decodeURIComponent(route.slice('/staff/complaint/'.length))} user={user} onLogout={() => setAskLogout(true)} />;
   else screen = <NotBuilt user={user} route={route} onLogout={() => setAskLogout(true)} />;
 
   return (

@@ -45,13 +45,14 @@ const FILTERS = ['All', 'Complaints', 'Leave'] as const;
 type Filter = (typeof FILTERS)[number];
 export function PendingActions({ onLogout }: { onLogout: () => void }) {
   const { data, loading, error, stale, reload } = useLoad('queue', () => api.queue());
+  const userName = useCachedUserName();
   // The filter is remembered while the warden is signed in, so returning from a complaint keeps his place.
   const [filter, setFilterState] = useState<Filter>(() => (sessionStorage.getItem('filter') as Filter) || 'All');
   const setFilter = (f: Filter) => { sessionStorage.setItem('filter', f); setFilterState(f); };
   const items = data ? (filter === 'Leave' ? [] : data.items) : [];
   return (
     <div className="screen wide">
-      <StaffBar active="Pending Actions" onLogout={onLogout} />
+      <StaffBar active="Pending Actions" onLogout={onLogout} userName={userName} />
       <main className="content">
         {stale && <OfflineBanner />}
         <h1>Pending Actions</h1>
@@ -74,6 +75,7 @@ const STATUSES: Status[] = ['Pending', 'In Progress', 'Resolved'];
 export function ComplaintManagement({ id, onLogout }: { id: string; onLogout: () => void }) {
   const online = useOnline();
   const { data, loading, error, stale, reload } = useLoad('complaint:' + id, () => api.complaint(id));
+  const userName = useCachedUserName();
   const [current, setCurrent] = useState<Complaint | null>(null); // last saved version
   const [status, setStatus] = useState<Status>('Pending');
   const [note, setNote] = useState('');
@@ -119,7 +121,7 @@ export function ComplaintManagement({ id, onLogout }: { id: string; onLogout: ()
 
   return (
     <div className="screen wide">
-      <StaffBar active="Pending Actions" onLogout={onLogout} />
+      <StaffBar active="Pending Actions" onLogout={onLogout} userName={userName} />
       <main className="content">
         {(!online || stale) && <OfflineBanner />}
         {loading && !current && <Skeleton n={3} />}
